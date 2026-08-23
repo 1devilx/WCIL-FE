@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "notes": "Conservative project-level selectors. Review unmatched labels before changing these; do not add broad municipality aliases that combine distinct communities.",
+  "areas": [
+    { "slug": "jvc", "name": "Jumeirah Village Circle", "matchers": [{ "field": "master_project_en", "values": ["Jumeirah Village Circle", "Jumeirah Village"] }, { "field": "project_name_en", "values": ["Jumeirah Village Circle"] }] },
+    { "slug": "arjan", "name": "Arjan", "matchers": [{ "field": "master_project_en", "values": ["Arjan"] }, { "field": "project_name_en", "values": ["Arjan"] }] },
+    { "slug": "dubai-sports-city", "name": "Dubai Sports City", "matchers": [{ "field": "master_project_en", "values": ["Dubai Sports City", "Sports City"] }, { "field": "project_name_en", "values": ["Dubai Sports City"] }] },
+    { "slug": "dubai-marina", "name": "Dubai Marina", "matchers": [{ "field": "master_project_en", "values": ["Dubai Marina"] }, { "field": "project_name_en", "values": ["Dubai Marina"] }] },
+    { "slug": "jlt", "name": "Jumeirah Lakes Towers", "matchers": [{ "field": "master_project_en", "values": ["Jumeirah Lakes Towers", "Jumeirah Lake Towers", "JLT"] }, { "field": "project_name_en", "values": ["Jumeirah Lakes Towers", "Jumeirah Lake Towers"] }] },
+    { "slug": "business-bay", "name": "Business Bay", "matchers": [{ "field": "master_project_en", "values": ["Business Bay"] }, { "field": "project_name_en", "values": ["Business Bay"] }] },
+    { "slug": "downtown-dubai", "name": "Downtown Dubai", "matchers": [{ "field": "master_project_en", "values": ["Downtown Dubai", "Downtown Burj Dubai"] }, { "field": "project_name_en", "values": ["Downtown Dubai"] }] },
+    { "slug": "dubai-hills-estate", "name": "Dubai Hills Estate", "matchers": [{ "field": "master_project_en", "values": ["Dubai Hills Estate", "Dubai Hills"] }, { "field": "project_name_en", "values": ["Dubai Hills Estate"] }] },
+    { "slug": "al-furjan", "name": "Al Furjan", "matchers": [{ "field": "master_project_en", "values": ["Al Furjan"] }, { "field": "project_name_en", "values": ["Al Furjan"] }] },
+    { "slug": "discovery-gardens", "name": "Discovery Gardens", "matchers": [{ "field": "master_project_en", "values": ["Discovery Gardens"] }, { "field": "project_name_en", "values": ["Discovery Gardens"] }] },
+    { "slug": "dubai-silicon-oasis", "name": "Dubai Silicon Oasis", "matchers": [{ "field": "master_project_en", "values": ["Dubai Silicon Oasis"] }, { "field": "project_name_en", "values": ["Dubai Silicon Oasis"] }] },
+    { "slug": "mirdif", "name": "Mirdif", "matchers": [{ "field": "master_project_en", "values": ["Mirdif"] }, { "field": "project_name_en", "values": ["Mirdif"] }] },
+    { "slug": "arabian-ranches", "name": "Arabian Ranches", "matchers": [{ "field": "master_project_en", "values": ["Arabian Ranches", "Arabian Ranches 2", "Arabian Ranches III"] }, { "field": "project_name_en", "values": ["Arabian Ranches"] }] },
+    { "slug": "town-square", "name": "Town Square", "matchers": [{ "field": "master_project_en", "values": ["Town Square"] }, { "field": "project_name_en", "values": ["Town Square"] }] },
+    { "slug": "dubai-creek-harbour", "name": "Dubai Creek Harbour", "matchers": [{ "field": "master_project_en", "values": ["Dubai Creek Harbour", "The Lagoons"] }, { "field": "project_name_en", "values": ["Dubai Creek Harbour"] }] }
+  ]
+}

@@ -1,0 +1,14 @@
+contract_id,contract_reg_type_en,contract_start_date,annual_amount,no_of_prop,property_usage_en,ejari_property_type_en,ejari_property_sub_type_en,area_name_en,master_project_en,project_name_en
+1,New,01-09-2025,"60,000",1,Residential,Unit,1 Bedroom,Al Barsha South Fourth,Jumeirah Village Circle,"Example Tower, A"
+2,New,15-10-2025,70000,1,Residential,Unit,1 B/R,Al Barsha South Fourth,Jumeirah Village Circle,Example Tower B
+3,New,20-11-2025,80000,1,Residential,Flat,One Bedroom,Al Barsha South Fourth,Jumeirah Village Circle,Example Tower C
+4,New,01-01-2026,90000,1,Residential,Unit,1 BR,Al Barsha South Fourth,Jumeirah Village Circle,Example Tower D
+5,New,20-02-2026,100000,1,Residential,Unit,1 Bed,Al Barsha South Fourth,Jumeirah Village Circle,Example Tower E
+6,New,01-03-2026,70000,1,Residential,Unit,Studio,Marsa Dubai,Dubai Marina,Marina Tower A
+7,New,01-04-2026,80000,1,Residential,Unit,Studio,Marsa Dubai,Dubai Marina,Marina Tower B
+8,Renewed,01-05-2026,50000,1,Residential,Unit,1 Bedroom,Al Barsha South Fourth,Jumeirah Village Circle,Renewal Tower
+9,New,01-01-2024,75000,1,Residential,Unit,1 Bedroom,Al Barsha South Fourth,Jumeirah Village Circle,Old Tower
+10,New,01-06-2026,75000,1,Commercial,Unit,1 Bedroom,Al Barsha South Fourth,Jumeirah Village Circle,Office Tower
+11,New,01-06-2026,150000,2,Residential,Unit,1 Bedroom,Al Barsha South Fourth,Jumeirah Village Circle,Bulk Contract
+12,New,01-06-2026,180000,1,Residential,Villa,3 Bedroom,Al Hebiah Fourth,Dubai Sports City,Villa Project
+13,New,01-06-2026,65000,1,Residential,Unit,1 Bedroom,Unknown Area,Unknown Master,Unknown Project

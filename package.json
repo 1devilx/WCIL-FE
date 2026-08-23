@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --test .test-dist/features/recommendations/scoring/recommendation.test.js"
+    "test": "tsc -p tsconfig.test.json && node --test .test-dist/features/recommendations/scoring/recommendation.test.js scripts/rent-data/aggregate-rents.test.mjs",
+    "data:rents": "node scripts/rent-data/aggregate-rents.mjs"
   },
   "dependencies": {
     "canvg": "^4.0.3",
@@ -27,6 +28,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "csv-parse": "^7.0.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "typescript": "^5"

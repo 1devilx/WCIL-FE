@@ -97,6 +97,16 @@ Rules for production data:
 - Commute estimates must record travel mode, departure window and a range rather than one universal time.
 - Missing or stale inputs lower confidence; they must never be silently replaced with a precise-looking value.
 
+### Building rent summaries from official data
+
+After downloading the official DLD/Ejari CSV, generate reviewable rent percentiles with:
+
+```bash
+npm run data:rents -- --input data/raw/Rent_Contracts.csv --from 2025-08-01 --to 2026-07-31
+```
+
+See [`docs/rent-data-pipeline.md`](docs/rent-data-pipeline.md) for the source link, conservative filtering rules, neighbourhood-selector review and promotion checklist. Raw and generated data are ignored by Git until a reviewed, compact product dataset is deliberately promoted.
+
 ## Report privacy
 
 PDF reports are generated locally in the browser. They include only the preferences needed to understand the shortlist and deliberately exclude income range, exact rent budget, household composition and workplace.
