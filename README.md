@@ -1,41 +1,95 @@
-# wcil Frontend
+# WhereCanILive UAE Frontend
 
-Next.js 16 App Router frontend for wcil, organized as a feature-based architecture.
+Mobile-first Next.js decision platform that helps users identify Dubai neighbourhoods suited to their costs, commute, transport situation, household and lifestyle.
+
+The MVP is a broader living-decision tool, not a property company or listing portal. Users do not need an account, income is optional and range-based, and quiz answers remain in browser session storage.
+
+## Current foundation
+
+The first product slice includes:
+
+- Homepage and transparent methodology content
+- Nine-question quiz with session persistence
+- Deterministic TypeScript recommendation engine
+- Five explicitly labelled demo neighbourhoods
+- Ranked results with explanations, trade-offs and cost estimates
+- General demo neighbourhood pages
+- Unit tests for core recommendation behaviour
+
+Comparison selection, sharing, feedback submission, analytics and production API data are subsequent slices.
 
 ## Stack
 
-- Next.js 16 + React 19 + TypeScript
-- TanStack Query
-- Zod
-- CSS Modules
-- Docker
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Zod (for the upcoming API validation layer)
+- CSS Modules and shared design tokens
+- Node's built-in test runner with a dedicated TypeScript test build
 
 ## Project structure
 
-```
+```text
 src/
-  app/                 # Routes (auth + dashboard route groups)
-  features/            # Feature modules (components, hooks, services, actions)
-  shared/              # Shared UI, lib, providers, utils
-  middleware.ts        # Auth gate / redirects
+  app/                              Routes and route-level presentation
+  features/recommendations/
+    data/                           Local demo fallback records
+    scoring/                        Framework-independent business logic and tests
+    storage.ts                      Session-only quiz persistence
+    types.ts                        Shared frontend domain contract
+  shared/
+    components/                     Reusable product components
+    constants/                      Route constants
 ```
+
+Keep the layers separate:
+
+```text
+DATA → SCORING / BUSINESS LOGIC → UI
+```
+
+Do not place scoring rules inside React components or treat demo figures as verified market information.
 
 ## Local development
 
-Requires Node.js 20.9+.
+Requires Node.js 20.9 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-App: http://localhost:3000  
-API (backend): set `NEXT_PUBLIC_API_URL` in `.env` (default `http://localhost:8000`)
+Open <http://localhost:3000>.
 
-## Docker
+Copy `.env.example` to `.env.local` when connecting external services. The current demo flow runs without a backend.
+
+## Quality checks
+
+Run these before opening a pull request:
 
 ```bash
-docker compose up --build
+npm run test
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Dev server runs on http://localhost:3000 with hot reload for `src/` and `public/`.
+Recommendation tests cover affordability monotonicity, commute, priority weights, car dependency, lifestyle selection, family weighting, ranking, explanations and trade-offs.
+
+## Demo data
+
+Demo neighbourhood records live in:
+
+```text
+src/features/recommendations/data/demo-neighbourhoods.ts
+```
+
+Every record has `demoOnly: true`, and the UI displays a visible demo-data warning. Replace these values only with reviewed data using the same `Neighbourhood` contract.
+
+## Team conventions
+
+- Work on a focused feature branch; do not push directly to `main`.
+- Keep pull requests small and explain what changed, why and how to test it.
+- Never commit `.env` or real credentials.
+- Do not send income range, exact rent budget or household answers to analytics.
+- Update this README when setup, architecture or important limitations change.

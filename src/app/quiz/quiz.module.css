@@ -1,0 +1,245 @@
+.page {
+  width: min(760px, calc(100% - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.topbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand,
+.reset {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.brand {
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.brand small {
+  color: var(--teal);
+}
+
+.reset {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.progressMeta {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.progress {
+  height: 6px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e1e8ed;
+}
+
+.progress span {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: var(--teal);
+  transition: width 220ms ease;
+}
+
+.question {
+  min-height: 490px;
+  padding: 72px 0 42px;
+}
+
+.question h1 {
+  max-width: 680px;
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.question > p {
+  max-width: 600px;
+  margin: 14px 0 32px;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.currency {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.currency:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgb(58 110 165 / 12%);
+}
+
+.currency span {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 0 20px;
+  border-right: 1px solid var(--border);
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.currency input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 22px;
+  border: 0;
+  outline: 0;
+  color: var(--navy);
+  background: transparent;
+  font-size: 1.45rem;
+  font-weight: 750;
+}
+
+.inputHint {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.option {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 17px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: #9fb8ca;
+}
+
+.option.selected {
+  border-color: var(--teal);
+  background: #edf7f6;
+}
+
+.option strong,
+.option small {
+  display: block;
+}
+
+.option strong {
+  color: var(--navy);
+}
+
+.option small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.check {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: white;
+}
+
+.selected .check {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+
+.note {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--warning);
+  color: #6d571d;
+  font-size: 0.88rem;
+}
+
+.controls {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.back,
+.continue {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.back {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.continue {
+  min-width: 160px;
+  border: 0;
+  background: var(--navy);
+  color: white;
+}
+
+@media (max-width: 620px) {
+  .question {
+    min-height: calc(100vh - 240px);
+    padding-top: 46px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    position: sticky;
+    bottom: 0;
+    padding: 14px 0;
+    background: var(--background);
+  }
+}

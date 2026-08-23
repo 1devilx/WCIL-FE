@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
-import { QueryProvider } from "@/shared/providers/QueryProvider";
-
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "WCIL",
-  description: "",
+  title: {
+    default: "WhereCanILive UAE",
+    template: "%s | WhereCanILive UAE",
+  },
+  description: "Compare Dubai neighbourhoods by cost, commute, transport, household needs and lifestyle.",
 };
 
 export default function RootLayout({
@@ -16,9 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <QueryProvider>{children}</QueryProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "incremental": false,
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "outDir": ".test-dist",
+    "rootDir": "src",
+    "target": "ES2022"
+  },
+  "include": [
+    "src/features/recommendations/types.ts",
+    "src/features/recommendations/scoring/**/*.ts"
+  ]
+}
