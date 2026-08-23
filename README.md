@@ -1,6 +1,6 @@
-# CurtinSphere Frontend
+# wcil Frontend
 
-Next.js 16 App Router frontend for CurtinSphere, organized as a feature-based architecture.
+Next.js 16 App Router frontend for wcil, organized as a feature-based architecture.
 
 ## Stack
 

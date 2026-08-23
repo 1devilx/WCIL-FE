@@ -5,8 +5,8 @@ import { QueryProvider } from "@/shared/providers/QueryProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CurtinSphere",
-  description: "Campus life platform for Curtin University students",
+  title: "WCIL",
+  description: "",
 };
 
 export default function RootLayout({
