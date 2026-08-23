@@ -14,6 +14,10 @@
     "test": "tsc -p tsconfig.test.json && node --test .test-dist/features/recommendations/scoring/recommendation.test.js"
   },
   "dependencies": {
+    "canvg": "^4.0.3",
+    "dompurify": "^3.4.14",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4",

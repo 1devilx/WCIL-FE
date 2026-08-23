@@ -4,7 +4,7 @@ Mobile-first Next.js decision platform that helps users identify Dubai neighbour
 
 The MVP is a broader living-decision tool, not a property company or listing portal. Users do not need an account, income is optional and range-based, and quiz answers remain in browser session storage.
 
-## Current foundation
+## Current MVP
 
 The first product slice includes:
 
@@ -13,10 +13,12 @@ The first product slice includes:
 - Deterministic TypeScript recommendation engine
 - Five explicitly labelled demo neighbourhoods
 - Ranked results with explanations, trade-offs and cost estimates
-- General demo neighbourhood pages
+- Comparison for up to three areas, kept for the current browser session
+- Personalised demo neighbourhood pages
+- Downloadable living-shortlist and comparison PDF reports
 - Unit tests for core recommendation behaviour
 
-Comparison selection, sharing, feedback submission, analytics and production API data are subsequent slices.
+Sharing, feedback submission, analytics and production API data are subsequent slices.
 
 ## Stack
 
@@ -24,6 +26,7 @@ Comparison selection, sharing, feedback submission, analytics and production API
 - React 19
 - TypeScript
 - Zod (for the upcoming API validation layer)
+- jsPDF for browser-generated reports
 - CSS Modules and shared design tokens
 - Node's built-in test runner with a dedicated TypeScript test build
 
@@ -37,6 +40,8 @@ src/
     scoring/                        Framework-independent business logic and tests
     storage.ts                      Session-only quiz persistence
     types.ts                        Shared frontend domain contract
+  features/comparison/             Session-only comparison selection
+  features/report/                 Privacy-safe PDF report generation
   shared/
     components/                     Reusable product components
     constants/                      Route constants
@@ -75,6 +80,10 @@ npm run build
 ```
 
 Recommendation tests cover affordability monotonicity, commute, priority weights, car dependency, lifestyle selection, family weighting, ranking, explanations and trade-offs.
+
+## Report privacy
+
+PDF reports are generated locally in the browser. They include only the preferences needed to understand the shortlist and deliberately exclude income range, exact rent budget, household composition and workplace.
 
 ## Demo data
 

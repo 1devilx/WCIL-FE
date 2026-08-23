@@ -12,6 +12,7 @@
   },
   "include": [
     "src/features/recommendations/types.ts",
-    "src/features/recommendations/scoring/**/*.ts"
+    "src/features/recommendations/scoring/**/*.ts",
+    "src/features/report/generateLivingShortlistReport.ts"
   ]
 }

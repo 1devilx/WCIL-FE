@@ -27,10 +27,26 @@
   letter-spacing: -0.05em;
 }
 
-.heading > p:last-child {
+.heading > p:not(.eyebrow) {
   max-width: 680px;
   margin: 16px auto 0;
   color: var(--muted);
+}
+
+.reportButton {
+  min-height: 46px;
+  margin-top: 24px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--navy);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.reportButton:hover {
+  border-color: var(--teal);
 }
 
 .demoBanner {
@@ -231,6 +247,43 @@
   color: var(--muted);
 }
 
+.actions .selectedButton {
+  border-color: var(--teal);
+  background: #edf7f6;
+  color: var(--teal);
+}
+
+.compareBar {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  min-width: 300px;
+  padding: 12px 14px 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.compareBar strong {
+  color: var(--teal);
+}
+
+.compareBar a {
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: white;
+  font-weight: 750;
+}
+
 .state,
 .empty,
 .noResults {
@@ -314,5 +367,12 @@
 
   .actions {
     flex-direction: column;
+  }
+
+  .compareBar {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    min-width: 0;
   }
 }
