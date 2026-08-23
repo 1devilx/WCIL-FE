@@ -21,7 +21,10 @@ const incomeOptions: Array<[IncomeRange, string, string?]> = [
   ["10to15k", "AED 10,000–15,000"],
   ["15to25k", "AED 15,000–25,000"],
   ["25to40k", "AED 25,000–40,000"],
-  ["over40k", "More than AED 40,000"],
+  ["40to60k", "AED 40,000–60,000"],
+  ["60to80k", "AED 60,000–80,000"],
+  ["80to100k", "AED 80,000–100,000"],
+  ["over100k", "More than AED 100,000"],
   ["preferNotToSay", "Prefer not to say", "You can still receive complete recommendations"],
 ];
 
@@ -68,6 +71,18 @@ export default function QuizPage() {
     const next = { ...answers, [key]: value };
     setAnswers(next);
     writeQuizAnswers(next);
+  }
+
+  function updateRentBudget(value: string) {
+    if (value === "") {
+      const next = { ...answers };
+      delete next.annualRentBudget;
+      setAnswers(next);
+      writeQuizAnswers(next);
+      return;
+    }
+
+    update("annualRentBudget", Number(value));
   }
 
   const complete = [
@@ -134,7 +149,7 @@ export default function QuizPage() {
       case 6:
         return <><h1>What type of home would suit your household?</h1><p>We&apos;ll compare your budget only with relevant demo rent ranges.</p>{renderOptions(homeOptions, answers.homeType, (value) => update("homeType", value))}</>;
       case 7:
-        return <><h1>What is the most you&apos;d comfortably pay in rent each year?</h1><p>Use a comfortable limit, not the absolute most you could spend.</p><label className={styles.currency}><span>AED</span><input inputMode="numeric" type="number" min="1" placeholder="90,000" value={answers.annualRentBudget ?? ""} onChange={(event) => update("annualRentBudget", Number(event.target.value))} autoFocus /></label>{answers.annualRentBudget ? <small className={styles.inputHint}>AED {formatAed(answers.annualRentBudget)} per year</small> : null}</>;
+        return <><h1>What is the most you&apos;d comfortably pay in rent each year?</h1><p>Use a comfortable limit, not the absolute most you could spend.</p><label className={styles.currency}><span>AED</span><input aria-label="Maximum annual rent" inputMode="numeric" type="number" min="1" step="5000" placeholder="90,000" value={answers.annualRentBudget && answers.annualRentBudget > 0 ? answers.annualRentBudget : ""} onChange={(event) => updateRentBudget(event.target.value)} autoFocus /></label>{answers.annualRentBudget ? <small className={styles.inputHint}>AED {formatAed(answers.annualRentBudget)} per year</small> : null}</>;
       default:
         return <><h1>Would you like to share an income range?</h1><p>This optional context helps us understand future affordability features. It does not change today&apos;s ranking, and you can skip it completely.</p>{renderOptions(incomeOptions, answers.monthlyIncomeRange, (value) => update("monthlyIncomeRange", value))}</>;
     }

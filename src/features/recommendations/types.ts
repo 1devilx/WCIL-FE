@@ -1,5 +1,14 @@
 export type HomeType = "studio" | "oneBed" | "twoBed" | "villa";
-export type IncomeRange = "under10k" | "10to15k" | "15to25k" | "25to40k" | "over40k" | "preferNotToSay";
+export type IncomeRange =
+  | "under10k"
+  | "10to15k"
+  | "15to25k"
+  | "25to40k"
+  | "40to60k"
+  | "60to80k"
+  | "80to100k"
+  | "over100k"
+  | "preferNotToSay";
 
 export type Workplace =
   | "difc"
