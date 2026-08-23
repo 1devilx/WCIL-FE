@@ -60,6 +60,14 @@
   text-transform: uppercase;
 }
 
+.match small {
+  max-width: 190px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
 .lead {
   max-width: 720px;
   margin: 18px 0 36px;
@@ -124,6 +132,123 @@
   padding: 20px;
   border-radius: var(--radius-md);
   background: var(--positive);
+}
+
+.dailyLife,
+.accuracy {
+  margin-top: 18px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.dailyLife > div:first-child > h2,
+.accuracy h2 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.dailyLife > div:first-child > p:last-child,
+.accuracy > div:first-child > p:last-child {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.dailyLife > dl {
+  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.dailyLife > dl div {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--background);
+}
+
+.dailyLife dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.dailyLife dd {
+  margin: 5px 0 0;
+  color: var(--teal);
+  font-weight: 850;
+}
+
+.accuracy {
+  background: #f5f8fa;
+}
+
+.evidenceGrid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.evidenceGrid > div {
+  padding: 14px;
+  display: grid;
+  gap: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.evidenceGrid strong {
+  color: var(--navy);
+  font-size: 0.82rem;
+  text-transform: capitalize;
+}
+
+.evidenceGrid span {
+  width: fit-content;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--warning);
+  color: #6d571d;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.evidenceGrid small,
+.sources li span {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.sources {
+  margin-top: 22px;
+}
+
+.sources h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+
+.sources ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+.sources li + li {
+  margin-top: 10px;
+}
+
+.sources a,
+.sources li span {
+  display: block;
+}
+
+.sources a {
+  color: var(--teal);
+  font-weight: 750;
 }
 
 .personalised .consider {
@@ -252,6 +377,11 @@
     grid-template-columns: 1fr;
   }
 
+  .dailyLife > dl,
+  .evidenceGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .personalised .cost {
     grid-column: auto;
   }
@@ -259,7 +389,9 @@
 
 @media (max-width: 460px) {
   .stats,
-  .columns {
+  .columns,
+  .dailyLife > dl,
+  .evidenceGrid {
     grid-template-columns: 1fr;
   }
 

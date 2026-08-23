@@ -86,6 +86,7 @@ export default function ComparePage() {
               return (
                 <article className={styles.card} key={area.slug}>
                   <div className={styles.cardHeader}><span>{result.matchPercentage}% match</span><button type="button" onClick={() => compare.remove(area.slug)} aria-label={`Remove ${area.name} from comparison`}>Remove</button></div>
+                  <p className={styles.confidence}>{result.matchRange.low}–{result.matchRange.high}% likely range · {result.confidence.label}</p>
                   <h2>{area.name}</h2>
                   <dl>
                     <div><dt>Typical {homeLabels[answers.homeType]} rent</dt><dd>{rent ? `${aed(rent.low)} - ${aed(rent.high)} / year` : "Unavailable"}</dd></div>

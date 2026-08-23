@@ -1,4 +1,5 @@
 import type { Neighbourhood } from "../types";
+import { createCurrentDemoEvidence } from "./source-registry";
 
 // Illustrative records for product development only. Replace these values with
 // reviewed production data before launch; the UI always labels them as demo data.
@@ -19,6 +20,7 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     walkabilityScore: 6,
     familyScore: 8,
     lifestyleScores: { quiet: 7, balanced: 8, social: 6, premium: 5, familyFocused: 8 },
+    dailyLife: { everydayConvenience: 8, educationAccess: 8, healthcareAccess: 7, greenSpaceAccess: 7, diningAndSocial: 7, quietness: 7 },
     carDependency: "high",
     estimatedCosts: {
       utilitiesMonthly: { low: 550, high: 850 },
@@ -30,6 +32,7 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     watchOutFor: ["Limited Metro access", "A car is often more convenient"],
     lastUpdated: "2026-08-01",
     demoOnly: true,
+    evidence: createCurrentDemoEvidence(),
   },
   {
     id: "demo-arjan",
@@ -46,6 +49,7 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     walkabilityScore: 5,
     familyScore: 7,
     lifestyleScores: { quiet: 8, balanced: 7, social: 4, premium: 5, familyFocused: 7 },
+    dailyLife: { everydayConvenience: 7, educationAccess: 7, healthcareAccess: 6, greenSpaceAccess: 6, diningAndSocial: 5, quietness: 8 },
     carDependency: "high",
     estimatedCosts: {
       utilitiesMonthly: { low: 500, high: 800 },
@@ -57,6 +61,7 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     watchOutFor: ["Car dependent", "Limited nightlife"],
     lastUpdated: "2026-08-01",
     demoOnly: true,
+    evidence: createCurrentDemoEvidence(),
   },
   {
     id: "demo-sports-city",
@@ -73,6 +78,7 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     walkabilityScore: 5,
     familyScore: 7,
     lifestyleScores: { quiet: 7, balanced: 7, social: 5, premium: 4, familyFocused: 7 },
+    dailyLife: { everydayConvenience: 6, educationAccess: 7, healthcareAccess: 6, greenSpaceAccess: 8, diningAndSocial: 6, quietness: 7 },
     carDependency: "high",
     estimatedCosts: {
       utilitiesMonthly: { low: 500, high: 800 },
@@ -84,6 +90,7 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     watchOutFor: ["Limited Metro access", "Longer commute to central Dubai"],
     lastUpdated: "2026-08-01",
     demoOnly: true,
+    evidence: createCurrentDemoEvidence(),
   },
   {
     id: "demo-marina",
@@ -102,6 +109,7 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     walkabilityScore: 9,
     familyScore: 6,
     lifestyleScores: { quiet: 4, balanced: 7, social: 10, premium: 9, familyFocused: 5 },
+    dailyLife: { everydayConvenience: 10, educationAccess: 5, healthcareAccess: 9, greenSpaceAccess: 7, diningAndSocial: 10, quietness: 3 },
     carDependency: "low",
     estimatedCosts: {
       utilitiesMonthly: { low: 700, high: 1100 },
@@ -113,6 +121,7 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     watchOutFor: ["Higher rent", "Traffic at busy times"],
     lastUpdated: "2026-08-01",
     demoOnly: true,
+    evidence: createCurrentDemoEvidence(),
   },
   {
     id: "demo-jlt",
@@ -131,6 +140,7 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     walkabilityScore: 8,
     familyScore: 7,
     lifestyleScores: { quiet: 6, balanced: 9, social: 8, premium: 7, familyFocused: 7 },
+    dailyLife: { everydayConvenience: 9, educationAccess: 7, healthcareAccess: 8, greenSpaceAccess: 7, diningAndSocial: 9, quietness: 5 },
     carDependency: "low",
     estimatedCosts: {
       utilitiesMonthly: { low: 650, high: 1000 },
@@ -142,5 +152,6 @@ export const demoNeighbourhoods: Neighbourhood[] = [
     watchOutFor: ["Busier surroundings", "Parking varies by building"],
     lastUpdated: "2026-08-01",
     demoOnly: true,
+    evidence: createCurrentDemoEvidence(),
   },
 ];

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import type { Neighbourhood, QuizAnswers } from "../types";
+import { createCurrentDemoEvidence } from "../data/source-registry";
 import { calculateAffordability, calculateCommute, calculateRecommendation, calculateWeights, rankNeighbourhoods } from "./recommendation";
 
 const answers: QuizAnswers = {
@@ -28,6 +29,7 @@ function area(overrides: Partial<Neighbourhood> = {}): Neighbourhood {
     walkabilityScore: 7,
     familyScore: 7,
     lifestyleScores: { quiet: 4, balanced: 6, social: 9, premium: 5, familyFocused: 7 },
+    dailyLife: { everydayConvenience: 7, educationAccess: 7, healthcareAccess: 7, greenSpaceAccess: 7, diningAndSocial: 7, quietness: 7 },
     carDependency: "medium",
     estimatedCosts: {
       utilitiesMonthly: { low: 500, high: 800 },
@@ -39,6 +41,7 @@ function area(overrides: Partial<Neighbourhood> = {}): Neighbourhood {
     watchOutFor: ["A realistic downside"],
     lastUpdated: "2026-08-01",
     demoOnly: true,
+    evidence: createCurrentDemoEvidence(),
     ...overrides,
   };
 }
@@ -84,4 +87,15 @@ test("ranking is descending and every result has a reason and trade-off", () => 
     assert.ok(result.explanation.length > 0);
     assert.ok(result.tradeOff.length > 0);
   }
+});
+
+test("confidence is lower when influential data is illustrative", () => {
+  const preliminary = calculateRecommendation(area(), answers);
+  const officialEvidence = Object.fromEntries(
+    Object.entries(createCurrentDemoEvidence()).map(([topic, evidence]) => [topic, { ...evidence, quality: "official" as const }]),
+  ) as Neighbourhood["evidence"];
+  const verified = calculateRecommendation(area({ evidence: officialEvidence }), answers);
+
+  assert.ok(preliminary && verified && preliminary.confidence.score < verified.confidence.score);
+  assert.ok(preliminary.matchRange.high - preliminary.matchRange.low > verified.matchRange.high - verified.matchRange.low);
 });

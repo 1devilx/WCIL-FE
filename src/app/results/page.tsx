@@ -81,7 +81,10 @@ export default function ResultsPage() {
                 <article className={`${styles.card} ${index === 0 ? styles.topCard : ""}`} key={result.neighbourhood.id}>
                   <div className={styles.cardTop}>
                     <span className={styles.rank}>#{index + 1}</span>
-                    <div className={styles.match}><strong>{result.matchPercentage}%</strong><span>Match</span></div>
+                    <div className={styles.matchBlock}>
+                      <div className={styles.match}><strong>{result.matchPercentage}%</strong><span>Estimated match</span></div>
+                      <small>{result.matchRange.low}–{result.matchRange.high}% likely range · {result.confidence.label}</small>
+                    </div>
                   </div>
                   <h2>{result.neighbourhood.name}</h2>
                   <p className={styles.description}>{result.neighbourhood.description}</p>

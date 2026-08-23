@@ -37,6 +37,7 @@ src/
   app/                              Routes and route-level presentation
   features/recommendations/
     data/                           Local demo fallback records
+      source-registry.ts            Approved official sources and intended use
     scoring/                        Framework-independent business logic and tests
     storage.ts                      Session-only quiz persistence
     types.ts                        Shared frontend domain contract
@@ -80,6 +81,21 @@ npm run build
 ```
 
 Recommendation tests cover affordability monotonicity, commute, priority weights, car dependency, lifestyle selection, family weighting, ranking, explanations and trade-offs.
+
+## Accuracy model
+
+Every recommendation input has an evidence grade: `official`, `derived`, `editorial` or `illustrative`. The product calculates confidence from the evidence behind the factors that influenced a specific user result and shows a likely match range alongside the central score.
+
+Daily-life fit now includes everyday convenience, education, healthcare, green space, dining/social access and quietness. These fields remain editorial until the geo-distance ingestion work is complete, so the UI exposes that limitation instead of presenting them as verified facts.
+
+Rules for production data:
+
+- Rent distributions must be calculated from recent registered DLD/Ejari contracts and include sample size and observation period.
+- Rail facts and fares must come from current RTA sources.
+- School and healthcare access must be derived from KHDA and DHA licensed-facility directories.
+- Utility estimates must state assumed consumption and use current DEWA tariffs.
+- Commute estimates must record travel mode, departure window and a range rather than one universal time.
+- Missing or stale inputs lower confidence; they must never be silently replaced with a precise-looking value.
 
 ## Report privacy
 

@@ -103,6 +103,18 @@
   color: var(--teal);
 }
 
+.matchBlock {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  text-align: right;
+}
+
+.matchBlock small {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
 .match strong {
   font-size: 2rem;
   letter-spacing: -0.05em;
@@ -352,6 +364,14 @@
 }
 
 @media (max-width: 480px) {
+  .cardTop {
+    gap: 12px;
+  }
+
+  .matchBlock small {
+    max-width: 175px;
+  }
+
   .metrics {
     grid-template-columns: 1fr;
   }

@@ -7,6 +7,7 @@ import type {
   RecommendationResult,
   ScoreFactor,
 } from "../types";
+import { calculateMatchRange, calculateRecommendationConfidence } from "./accuracy";
 
 type Weights = Record<ScoreFactor, number>;
 
@@ -55,14 +56,45 @@ export function calculateWeights(answers: QuizAnswers): Weights {
   return normaliseWeights(weights);
 }
 
+function average(...values: number[]) {
+  return values.reduce((sum, value) => sum + value, 0) / values.length;
+}
+
+function calculateLifestyleFit(neighbourhood: Neighbourhood, answers: QuizAnswers) {
+  const selectedLifestyle = neighbourhood.lifestyleScores[answers.lifestyle];
+  const dailyLife = neighbourhood.dailyLife;
+
+  switch (answers.lifestyle) {
+    case "quiet":
+      return average(selectedLifestyle, dailyLife.quietness, dailyLife.greenSpaceAccess);
+    case "social":
+      return average(selectedLifestyle, dailyLife.diningAndSocial);
+    case "premium":
+      return average(selectedLifestyle, dailyLife.diningAndSocial, dailyLife.everydayConvenience);
+    case "familyFocused":
+      return average(selectedLifestyle, dailyLife.educationAccess, dailyLife.healthcareAccess, dailyLife.greenSpaceAccess);
+    default:
+      return average(selectedLifestyle, dailyLife.everydayConvenience, dailyLife.greenSpaceAccess, dailyLife.diningAndSocial);
+  }
+}
+
+function calculateFamilyFit(neighbourhood: Neighbourhood) {
+  return average(
+    neighbourhood.familyScore,
+    neighbourhood.dailyLife.educationAccess,
+    neighbourhood.dailyLife.healthcareAccess,
+    neighbourhood.dailyLife.greenSpaceAccess,
+  );
+}
+
 export function calculateFactorScores(neighbourhood: Neighbourhood, answers: QuizAnswers): FactorScores {
   const commute = answers.workplace === "other" ? undefined : neighbourhood.commuteMinutes[answers.workplace];
   return {
     affordability: calculateAffordability(answers.annualRentBudget, neighbourhood.rent[answers.homeType]),
     commute: calculateCommute(commute, answers.maxCommuteMinutes),
     publicTransport: neighbourhood.publicTransportScore,
-    lifestyle: neighbourhood.lifestyleScores[answers.lifestyle],
-    family: neighbourhood.familyScore,
+    lifestyle: calculateLifestyleFit(neighbourhood, answers),
+    family: calculateFamilyFit(neighbourhood),
     walkability: neighbourhood.walkabilityScore,
   };
 }
@@ -85,8 +117,8 @@ function factorReason(factor: ScoreFactor, neighbourhood: Neighbourhood, answers
     affordability: "its demo rent range aligns well with your stated budget",
     commute: answers.workplace === "other" ? "it offers a balanced overall profile" : "its approximate commute fits your preferred range",
     publicTransport: "its public transport access suits how you plan to get around",
-    lifestyle: `it is a strong match for the ${answers.lifestyle.replace("familyFocused", "family-focused")} lifestyle you selected`,
-    family: "its family-friendly profile fits your household needs",
+    lifestyle: `its wider daily-life profile fits the ${answers.lifestyle.replace("familyFocused", "family-focused")} lifestyle you selected`,
+    family: "its schools, healthcare and outdoor-space profile supports your household needs",
     walkability: "everyday amenities are comparatively accessible on foot",
   };
   return `${neighbourhood.name} stands out because ${reasons[factor]}`;
@@ -120,13 +152,17 @@ export function calculateRecommendation(neighbourhood: Neighbourhood, answers: Q
   if (!neighbourhood.rent[answers.homeType]) return null;
   const weights = calculateWeights(answers);
   const factorScores = calculateFactorScores(neighbourhood, answers);
+  const matchPercentage = calculatePercentage(factorScores, weights, neighbourhood, answers.hasCar);
+  const confidence = calculateRecommendationConfidence(neighbourhood, factorScores, weights);
   return {
     neighbourhood,
-    matchPercentage: calculatePercentage(factorScores, weights, neighbourhood, answers.hasCar),
+    matchPercentage,
     factorScores,
     explanation: generateExplanation(neighbourhood, answers, factorScores, weights),
     tradeOff: selectTradeOff(neighbourhood, answers),
     estimatedMonthlyCost: estimateMonthlyCost(neighbourhood, answers),
+    matchRange: calculateMatchRange(matchPercentage, confidence.score),
+    confidence,
   };
 }
 

@@ -144,6 +144,9 @@ export function createLivingShortlistReport(answers: QuizAnswers, results: Recom
     doc.setFontSize(15);
     setColor(COLORS.teal);
     doc.text(`${result.matchPercentage}%`, pageWidth - margin - 5, y + 10.5, { align: "right" });
+    doc.setFontSize(6.5);
+    setColor(COLORS.muted);
+    doc.text(`${result.matchRange.low}-${result.matchRange.high}% likely range | ${result.confidence.label}`, pageWidth - margin - 5, y + 15, { align: "right" });
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
